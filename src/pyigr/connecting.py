@@ -480,14 +480,12 @@ class Connecting(Display):
         return _
 
     @property
-    def sets(self):
+    def paths(self):
         from .struct.set import Sets
         _ = Sets(self)
+        _ = _.paths
         return _
 
-    @property
-    def paths(self):
-        return pathsetsfrompaths
 
     #def __add__(self, other: Self):
     #    symmetric expectation: which properties like name shoud take?
