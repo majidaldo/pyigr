@@ -43,5 +43,13 @@ def _(fs):
     return
 
 
+@app.cell
+def _():
+    import pyigr.struct.composition as gc
+    _ = gc.compose(lambda x,y: {'x':x,'y':y},  lambda x,y: y)
+    _({'x':1, 'y':2})
+    return
+
+
 if __name__ == "__main__":
     app.run()
