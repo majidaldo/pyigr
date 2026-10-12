@@ -2,8 +2,6 @@ try: from icecream import ic
 except: ImportError
 
 from ..connecting import Connecting
-
-
 from .utils import strops
 
 class FlowChart:
@@ -18,7 +16,7 @@ class FlowChart:
     def graph(self): return self.con.graph
 
     @property
-    def title(self):    
+    def title(self):
         if self.con.name:
             _ = f"{self.con.name}"
             _ = (
@@ -94,7 +92,6 @@ class FlowChart:
                 yield f"{mid}"
 
     
-
     def edges(self):
         terms = self.terms
         typew = terms.types.type
@@ -132,3 +129,10 @@ class FlowChart:
         for s, p, d in frozenset(bindings()):
             yield f'{self.mid(s)}-->|{p.p}|{self.mid(d)}'
 
+class xFlowChart:
+    def __init__(self,
+            con: Connecting= Connecting(),
+            orient = 'TD',
+            ) -> None:
+        self.con = con
+        self.orient = orient
