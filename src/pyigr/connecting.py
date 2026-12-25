@@ -522,12 +522,19 @@ class Connecting(Display):
     def __hash__(self):
         return hash(tuple(self.fmaps))
     
-    def nesting(self):
+    def nesting(self, _d=None):
+        if _d is None:
+            _d = {self:[] }
+        else:
+            _d[self] = []
         for fm in self.fmaps:
             if isinstance(fm.f, self.ConnFunc):
-                yield self, fm.f.conn
-                yield from fm.f.conn.nesting()
-
+                #yield self, fm.f.conn
+                _d[self].append({fm.f: [] })
+                #yield from fm.f.conn.nesting()
+                fm.f.conn.nesting(_d[self][-1])
+        return _d
+    
 
 class Graph:
     class terms:
