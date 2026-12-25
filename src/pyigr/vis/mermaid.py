@@ -1,3 +1,4 @@
+import re
 try: from icecream import ic
 except: ImportError
 
@@ -29,7 +30,8 @@ class FlowChart:
 
     def __str__(self):
         _ = self.title
-        _ = _+ (f'flowchart {self.orient}',)
+        _ = _ + (f'flowchart',)
+        _ = _ + (f'direction {self.orient}', )
         _ = _ + tuple(self.nodes())
         _ = _ + tuple(self.edges())
         _ = strops.strip(_)
@@ -129,10 +131,20 @@ class FlowChart:
         for s, p, d in frozenset(bindings()):
             yield f'{self.mid(s)}-->|{p.p}|{self.mid(d)}'
 
-class xFlowChart:
+
+
+class NestingFlowChart:
     def __init__(self,
             con: Connecting= Connecting(),
             orient = 'TD',
             ) -> None:
         self.con = con
         self.orient = orient
+    
+    
+    def nesting(self):
+        _ = self.con.nesting()
+        assert(len(_) == 1)
+        root = list(_.keys())[0]
+        return root
+        # under the root surround children with subgraphs and end

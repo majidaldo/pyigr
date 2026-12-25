@@ -36,7 +36,33 @@ def _(c, fs):
     fo.add(fs.collapse())
     fo
 
-    list(fo.nesting())
+    (fo.nesting_dict())
+    return (fo,)
+
+
+@app.cell
+def _(c, fo):
+    foo = c.Connecting(name='outer2')
+
+
+    @foo.register({'x': '0x', 'g':'of0', })
+    def oof(x, g): return 'oof'
+
+    foo.add(fo.collapse())
+    foo
+
+    (foo.nesting_dict())
+    return (foo,)
+
+
+@app.cell
+def _(foo):
+    import pyigr.vis.mermaid as vz
+    _ = vz.NestingFlowChart(foo)
+    str(_)
+
+
+    _.nesting()
     return
 
 
