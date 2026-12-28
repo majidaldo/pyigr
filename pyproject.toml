@@ -1,6 +1,6 @@
 [project]
 name = "pyigr"
-version = "2026.12.300"
+version = "2026.12.301"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"

@@ -95,7 +95,7 @@ class FlowChart:
                         f'[\\{label}/]')
                 else:# nest from here
                     #yield 'subgraph' 
-                    _ = f"{mid}" if not self.con.name else f'{mid}["{self.con.name}"]'
+                    _ = f"{mid}" if not n.f.conn.name else f'{mid}["{n.f.conn.name}"]'
                     yield str(self.__class__(n.f.conn, name=_, _subgraph=True))
                     #yield 'end'
             elif typew == self.terms.types.f.arg:
