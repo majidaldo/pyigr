@@ -58,11 +58,9 @@ def _(c, fo):
 @app.cell
 def _(foo):
     import pyigr.vis.mermaid as vz
-    _ = vz.NestingFlowChart(foo)
-    str(_)
-
-
-    _.nesting()
+    _ = vz.FlowChart(foo)
+    print(_)
+    #foo
     return
 
 

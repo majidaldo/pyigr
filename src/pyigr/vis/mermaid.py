@@ -1,3 +1,4 @@
+from networkx import subgraph
 import re
 try: from icecream import ic
 except: ImportError
@@ -9,16 +10,20 @@ class FlowChart:
     def __init__(self,
             con: Connecting= Connecting(),
             orient = 'TD',
+            _subgraph = False,
+            name = None,
             ) -> None:
         self.con = con
         self.orient = orient
+        self._subgraph = _subgraph
+        self.name = name if name else self.con.name
     
     @property
     def graph(self): return self.con.graph
 
     @property
     def title(self):
-        if self.con.name:
+        if self.name:
             _ = f"{self.con.name}"
             _ = (
             '---',
@@ -29,11 +34,12 @@ class FlowChart:
         return _
 
     def __str__(self):
-        _ = self.title
-        _ = _ + (f'flowchart',)
-        _ = _ + (f'direction {self.orient}', )
+        _ = self.title                          if not self._subgraph else (f'subgraph {self.name}',)
+        _ = _ + (f'flowchart',)                 if not self._subgraph else _ + ('',)
+        _ = _ + (f'direction {self.orient}', )  if not self._subgraph else _ + ('',)
         _ = _ + tuple(self.nodes())
         _ = _ + tuple(self.edges())
+        _ = _ + ('end', )                       if self._subgraph else     _ + ('',)
         _ = strops.strip(_)
         return _
     
@@ -81,9 +87,17 @@ class FlowChart:
                 yield (f"{mid}"
                     f'@{{shape: stadium, label: {label}}}')
             elif typew ==  self.terms.types.f.function:
+                from ..connecting import Connecting
+                CF = Connecting.ConnFunc
                 mid = self.mid(n)
-                yield (f"{mid}"
-                    f'[\\{label}/]')
+                if not isinstance(n.f, CF):
+                    yield (f"{mid}"          
+                        f'[\\{label}/]')
+                else:# nest from here
+                    #yield 'subgraph' 
+                    _ = f"{mid}" if not self.con.name else f'{mid}["{self.con.name}"]'
+                    yield str(self.__class__(n.f.conn, name=_, _subgraph=True))
+                    #yield 'end'
             elif typew == self.terms.types.f.arg:
                 continue
             # too noisy and unintended consequeces
@@ -143,8 +157,13 @@ class NestingFlowChart:
     
     
     def nesting(self):
-        _ = self.con.nesting()
-        assert(len(_) == 1)
-        root = list(_.keys())[0]
-        return root
-        # under the root surround children with subgraphs and end
+        d = self.con.nesting_dict()
+        def _():
+            l = -1
+            # under the root surround children with subgraphs and end
+            def nest(d=d, l=l+1):
+                for k, v in d.items():
+                    yield k
+                    yield from nest(v, l)
+            yield from nest(d=d)
+        yield from _()
