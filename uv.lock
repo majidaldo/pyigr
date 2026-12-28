@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.14"
 
 [[package]]
@@ -469,7 +469,7 @@ wheels = [
 
 [[package]]
 name = "pyigr"
-version = "2026.10.293"
+version = "2026.12.300"
 source = { editable = "." }
 dependencies = [
     { name = "networkx" },
