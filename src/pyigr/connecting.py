@@ -4,7 +4,7 @@ try: from icecream import ic
 except ImportError: pass
 """
 this module only deals with connectivity.
-there are minimal contraints
+there are minimal constraints
 """
 # this seems like a 'low'-level primitive
 # (to build on)
@@ -445,14 +445,13 @@ class Connecting(Display):
         return fm
 
     def collapse(self):
-        if len(self.fmaps) == 1:
-            if isinstance(self.fmaps[0], FMap):
-                return self
-        return self.fmap.conn
+        _ =  self.fmap.conn
+        return _
     def expand(self):
         if len(self.fmaps) == 1:
             if isinstance(self.fmaps[0], FMap):
-                return self.fmaps[0].f.conn
+                if isinstance(self.fmaps[0].f, self.ConnFunc  ):
+                    return self.fmaps[0].f.conn
         return self
     
 

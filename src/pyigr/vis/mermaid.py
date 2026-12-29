@@ -94,6 +94,7 @@ class FlowChart:
                     yield (f"{mid}"          
                         f'[\\{label}/]')
                 else:# nest from here
+                    assert(isinstance(n.f, CF))
                     #yield 'subgraph' 
                     _ = f"{mid}" if not n.f.conn.name else f'{mid}["{n.f.conn.name}"]'
                     yield str(self.__class__(n.f.conn, name=_, _subgraph=True))
@@ -146,24 +147,3 @@ class FlowChart:
             yield f'{self.mid(s)}-->|{p.p}|{self.mid(d)}'
 
 
-
-class NestingFlowChart:
-    def __init__(self,
-            con: Connecting= Connecting(),
-            orient = 'TD',
-            ) -> None:
-        self.con = con
-        self.orient = orient
-    
-    
-    def nesting(self):
-        d = self.con.nesting_dict()
-        def _():
-            l = -1
-            # under the root surround children with subgraphs and end
-            def nest(d=d, l=l+1):
-                for k, v in d.items():
-                    yield k
-                    yield from nest(v, l)
-            yield from nest(d=d)
-        yield from _()
