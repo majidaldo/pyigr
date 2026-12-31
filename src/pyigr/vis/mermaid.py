@@ -63,7 +63,7 @@ class FlowChart:
     from functools import cache
     @staticmethod
     @cache
-    def mid(o, parent=None): #arbitrary obj
+    def mid(o, parent): #arbitrary obj
         from uuid import uuid4
         return uuid4().hex
 
@@ -82,7 +82,7 @@ class FlowChart:
         for i, n in enumerate(self.graph.nodes):
             label = self.label(n)
             typew = self.graph.nodes[n][terms.types.type]
-            mid = (self.mid(n))
+            mid = self.mid(n, self.con.parent )
             if typew == self.terms.types.variable.variable:
                 yield (f"{mid}"
                     f'@{{shape: stadium, label: {label}}}')
@@ -140,8 +140,8 @@ class FlowChart:
         for e in g.edges:
             s,d = e
             if g[s][d][typew] in {terms.types.f.binding.output}:
-                yield f'{self.mid(s)}-->{self.mid(d)}'
+                yield f'{self.mid(s, self.con.parent)}-->{self.mid(d, self.con.parent)}'
         for s, p, d in frozenset(bindings()):
-            yield f'{self.mid(s)}-->|{p.p}|{self.mid(d)}'
+            yield f'{self.mid(s, self.con.parent)}-->|{p.p}|{self.mid(d, self.con.parent)}'
 
 

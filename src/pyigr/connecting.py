@@ -314,6 +314,7 @@ class Connecting(Display):
         self.graph = self._graph.graph
         self.name= name
         self._exec = default_exec
+        self.parent = None
 
     @property
     def conn(self): return self
@@ -444,6 +445,7 @@ class Connecting(Display):
 
     def collapse(self):
         _ =  self.fmap.conn
+        _.parent = self
         return _
     def expand(self):
         if len(self.fmaps) == 1:

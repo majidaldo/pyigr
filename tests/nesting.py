@@ -19,14 +19,17 @@ def _():
     def fff(xx,):
         return 'xx'
     _ = fi
-    _ = _.collapse().collapse().collapse()
+    _ = _.collapse()#.collapse().collapse()
     #_ = _.expand().expand().expand().expand()
+    import pyigr.vis.mermaid as vz
+    print(vz.FlowChart(_))
+    #_({'ix':33})
     _
-    return c, fi
+    return c, fi, vz
 
 
 @app.cell
-def _(c, fi):
+def _(c, fi, vz):
     fo = c.Connecting(name='outer')
 
     @fo.register({'x': 'x', 'g':'g3', })
@@ -35,14 +38,13 @@ def _(c, fi):
     fo.add(fi.collapse())
 
 
-    import pyigr.vis.mermaid as vz
+
     _ = vz.FlowChart(fo)
     #print(_)
 
 
     fo
     #fo.fmaps[-1]
-
     return (fo,)
 
 
