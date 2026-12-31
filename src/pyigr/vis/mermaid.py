@@ -63,7 +63,7 @@ class FlowChart:
     from functools import cache
     @staticmethod
     @cache
-    def mid(o): #arbitrary obj
+    def mid(o, parent=None): #arbitrary obj
         from uuid import uuid4
         return uuid4().hex
 
@@ -82,14 +82,13 @@ class FlowChart:
         for i, n in enumerate(self.graph.nodes):
             label = self.label(n)
             typew = self.graph.nodes[n][terms.types.type]
+            mid = (self.mid(n))
             if typew == self.terms.types.variable.variable:
-                mid = (self.mid(n))
                 yield (f"{mid}"
                     f'@{{shape: stadium, label: {label}}}')
             elif typew ==  self.terms.types.f.function:
                 from ..connecting import Connecting
                 CF = Connecting.ConnFunc
-                mid = self.mid(n)
                 if not isinstance(n.f, CF):
                     yield (f"{mid}"          
                         f'[\\{label}/]')
@@ -105,7 +104,6 @@ class FlowChart:
             #    yield (f"{mid}"
             #        f'@{{shape: flip-tri, label: {label}}}')
             else: # shouldnt be here
-                mid = self.mid(n)
                 yield f"{mid}"
 
     
